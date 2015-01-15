@@ -96,7 +96,7 @@ bin/rake production deploy
 
 http://rubyist-connect-staging.herokuapp.com/
 
-http://kobe.rubyist.co/nnect
+http://rubyist.co/nnect
 
 ## Heroku Tips集
 
