@@ -2,7 +2,7 @@
 
 このドキュメントではrubyist-connectの開発手順を説明します。
 
-うまくいかない場合は [Issue](https://github.com/yuji-shimoda/rubyist-connect/issues) 等を利用して質問してください。  
+うまくいかない場合は [Issue](https://github.com/rubyist-connect/rubyist-connect/issues) 等を利用して質問してください。  
 また、手順の間違いや他の人も困りそうな補足事項があれば、このWikiを自由に編集してもらって構いません。
 
 ### 本家リポジトリをリモートリポジトリとして登録する
@@ -11,7 +11,7 @@
 なお、この作業を実施するのは最初の一回だけです。
 
 ````
-git remote add upstream git@github.com:yuji-shimoda/rubyist-connect.git
+git remote add upstream git@github.com:rubyist-connect/rubyist-connect.git
 ````
 
 ### 本家リポジトリの最新状態を取り込む
@@ -37,7 +37,7 @@ bin/rspec
 - migrationが追加された => `bin/rake db:migrate` を実行
 - Gemfileが更新された => `bundle install -j4` を実行
 - Rubyのバージョンが上がった => `.ruby-version` を確認して、そのバージョンのRubyをインストール、その後 `bundle install -j4`
-- [Travis CI](https://travis-ci.org/yuji-shimoda/rubyist-connect)がFailしている => できれば原因を調整して修正する（GitHub issueの発行＆pull request作成）。難しそうならGitHub issueに報告する。
+- [Travis CI](https://travis-ci.org/rubyist-connect/rubyist-connect)がFailしている => できれば原因を調整して修正する（GitHub issueの発行＆pull request作成）。難しそうならGitHub issueに報告する。
 - その他 => コミットログ等を確認して、自力で解決する。難しそうならGitHub issueに報告する。必要に応じてWikiやREADMEを更新する。
 
 ### GitHub issueで自分をアサインする
@@ -45,7 +45,7 @@ bin/rspec
 GitHub issueから対応するissueを選択し、自分をAssigneeにしてください。  
 これで「このissueは私がやります」のサインになります。
 
-https://github.com/yuji-shimoda/rubyist-connect/issues
+https://github.com/rubyist-connect/rubyist-connect/issues
 
 ### 開発用ブランチを作成する
 
@@ -86,7 +86,7 @@ pull requestの作成手順は以下のページの「3. GitHub上で、Pull Req
 
 [GitHub初心者はForkしない方のPull Requestから入門しよう](http://blog.qnyp.com/2013/05/28/pull-request-for-github-beginners/)
 
-なお、pull requestの送信先は「yuji-shimoda:master（本家リポジトリ）」になります。
+なお、pull requestの送信先は「rubyist-connect:master（本家リポジトリ）」になります。
 
 ### GitHub issueをクローズする
 
