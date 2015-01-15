@@ -2,7 +2,7 @@
 
 この手順は基本的にMacを対象にします。
 
-うまくいかない場合は [Issue](https://github.com/yuji-shimoda/rubyist-connect/issues) 等を利用して質問してください。  
+うまくいかない場合は [Issue](https://github.com/rubyist-connect/rubyist-connect/issues) 等を利用して質問してください。  
 また、手順の間違いや他の人も困りそうな補足事項があれば、このWikiを自由に編集してもらって構いません。
 
 ## 基本的な環境構築
@@ -28,7 +28,7 @@ Rubyのバージョン管理はrbenvで行うことを推奨します。
 rbenvを使ってRubyをインストールしてください。  
 rubyist-connectで使用しているRubyのバージョンは以下のファイルで確認できるので、同じバージョンのRubyをインストールします。
 
-https://github.com/yuji-shimoda/rubyist-connect/blob/master/.ruby-version
+https://github.com/rubyist-connect/rubyist-connect/blob/master/.ruby-version
 
 
 #### rubyist-connectで利用しているRubyのバージョンが見つからない場合
@@ -111,7 +111,7 @@ Powについて詳しく知りたい場合はネットの情報を参考にし�
 
 ### リポジトリを自分のアカウントにフォークする
 
-https://github.com/yuji-shimoda/rubyist-connect/ にアクセスし、画面右上の「Fork」ボタンをクリックして、リポジトリを自分のGitHubアカウントにフォークしてください。
+https://github.com/rubyist-connect/rubyist-connect/ にアクセスし、画面右上の「Fork」ボタンをクリックして、リポジトリを自分のGitHubアカウントにフォークしてください。
 
 ### ローカルマシンにリポジトリをcloneする
 
@@ -242,4 +242,4 @@ bin/rspec
 
 アプリケーションに変更を加える場合は、続けて開発手順を確認してください。
 
-[開発手順](https://github.com/yuji-shimoda/rubyist-connect/wiki/How-to-develop)
+[開発手順](https://github.com/rubyist-connect/rubyist-connect/wiki/How-to-develop)
