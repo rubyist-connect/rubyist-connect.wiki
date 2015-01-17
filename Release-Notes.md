@@ -1,12 +1,15 @@
 ## リリースノート
 
 ### 2015/01/17
-- トップページの more ボタンから、ログインできるように変更しました。
+- トップページの Rubyist Connect Users がランダムに表示されるようになりました。
 
 ### 2015/01/16
-- サイトURLが、http://kobe.rubyist.co/ から http://rubyist.co/ に変更されました。
+- トップページの more ボタンから、ログインできるように変更しました。
 
 ### 2015/01/15
+- サイトURLが、http://kobe.rubyist.co/ から http://rubyist.co/ に変更されました。
+
+### 2015/01/14
 - Qiita 公式アイコンを利用するように変更しました。（[Increments株式会社](http://increments.co.jp/)の許諾済み）
 
 ### 2015/01/12
