@@ -147,6 +147,15 @@ bin/rake db:create:all
 bin/rake db:migrate
 ````
 
+### 動作確認用のサンプルデータを作成する
+
+rakeコマンドを使って動作確認用のサンプルデータを作成してください。  
+**※ローカル環境に既存データがある場合はすべて削除されます。注意してください。**
+
+```
+bin/rake db:seed
+```
+
 ### settings.local.ymlを用意する
 
 以下のコマンドを使ってsettings.local.ymlをコピーします。
