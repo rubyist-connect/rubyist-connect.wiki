@@ -185,6 +185,11 @@ gem install powder
 powder link
 powder open
 ````
+ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
+
+#### トラブルシューティング
+
+
 ```
 # 12/28 Ruby 2.2.0 update 後、gem install powder したら以下のエラーだった。
 $ gem install powder
@@ -207,7 +212,6 @@ Done installing documentation for powder after 0 seconds
 1 gem installed
 $ 
 ```
-ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
 
 #### PowderのTips
 
