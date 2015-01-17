@@ -46,16 +46,24 @@ bin/rspec
 
 ### 対応するissueを他のメンバーに宣言する
 
+Issueは以下のページにあります。
+
+https://github.com/rubyist-connect/rubyist-connect/issues
+
+未着手のissueであれば誰でも対応可能です。どんどんissueを消していってください！
+
 #### コミッタの場合
 
 GitHub issueから対応するissueを選択し、自分をAssigneeにしてください。  
 これで「このissueは私がやります」のサインになります。
 
-https://github.com/rubyist-connect/rubyist-connect/issues
-
 #### コントリビュータの場合
 
 Gitterで「～のissueをやります！」と宣言してください。
+
+#### 不明な点がある場合
+
+issueのコメント欄を使って議論してください。
 
 ### 開発用ブランチを作成する
 
