@@ -40,12 +40,22 @@ bin/rspec
 - [Travis CI](https://travis-ci.org/rubyist-connect/rubyist-connect)がFailしている => できれば原因を調整して修正する（GitHub issueの発行＆pull request作成）。難しそうならGitHub issueに報告する。
 - その他 => コミットログ等を確認して、自力で解決する。難しそうならGitHub issueに報告する。必要に応じてWikiやREADMEを更新する。
 
-### GitHub issueで自分をアサインする
+### Gitterに参加する
+
+[README](https://github.com/rubyist-connect/rubyist-connect)に表示されているGITTERバッジをクリックし、Gitter（チャット）にジョインしてください。
+
+### 対応するissueを他のメンバーに宣言する
+
+#### コミッタの場合
 
 GitHub issueから対応するissueを選択し、自分をAssigneeにしてください。  
 これで「このissueは私がやります」のサインになります。
 
 https://github.com/rubyist-connect/rubyist-connect/issues
+
+#### コントリビュータの場合
+
+Gitterで「～のissueをやります！」と宣言してください。
 
 ### 開発用ブランチを作成する
 
