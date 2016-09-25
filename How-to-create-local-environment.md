@@ -45,6 +45,12 @@ $ rbenv install 2.2.0
 
 [rbenv install -l で最新バージョンが出ない時の対処](http://qiita.com/yahsan2/items/afbabacfd414d13a1504)
 
+### Phantom.js のインストール
+Poltergeist を利用するために必要です。
+```
+$ brew install phantomjs
+```
+
 ### PostgreSQLのインストール
 
 PostgreSQLをインストールしてください。  
