@@ -98,18 +98,12 @@ GitHubアカウントを作成していない人はアカウントを作成し�
 
 [SSH認証キーをGitHubへ設定する。（Mac用）](http://qiita.com/Mitsunori_Tsukada/items/6886f1f28d9485484822)
 
-### Powのインストール
+### Puma-devのインストール
 
-Powをインストールしておくと、毎回Railsサーバーを立ち上げなくて済むので非常に便利です。（ただしMac限定）  
-Powのインストールは以下のコマンドで実行できます。
+Puma-devをインストールしておくと、毎回Railsサーバーを立ち上げなくて済むので非常に便利です。（ただしMac限定）  
+以下のページを見てインストールしてください。
 
-````
-curl get.pow.cx | sh
-````
-
-Powについて詳しく知りたい場合はネットの情報を参考にしてみてください。
-
-例：[Rails開発でおすすめのRackサーバ「Pow」](http://doruby.kbmj.com/oneafter999_on_rails/20141022/Rails_Rack_Pow_)
+[puma & puma\-dev にRails開発環境をより良く。pow代替＆簡単・安全・安定 \- Qiita](https://qiita.com/cyborg__ninja/items/7bfbc9e9f1669e3eed02)
 
 ## rubyist-connectの環境構築
 
@@ -172,7 +166,7 @@ cp config/settings.local.yml.sample config/settings.local.yml
 
 次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
 
-#### Pow ( http://rubyist-connect.dev )を使う場合（推奨）
+#### Puma-dev ( http://rubyist-connect.dev )を使う場合（推奨）
 
 ````yaml
 github:
@@ -188,57 +182,22 @@ github:
   secret: '48f3a84d6c5a89c4a017a550ac8aa880618bb26d'
 ````
 
-### Powのリンクを作成する
+### Puma-devのリンクを作成する
 
-`bin/rails s`ではなく、Powを使って画面を開けるようにしておくと便利です。
-Powを使って画面を開く場合は以下の手順でセットアップします。
+`bin/rails s`ではなく、Puma-devを使って画面を開けるようにしておくと便利です。
+Puma-devを使って画面を開く場合は以下の手順でセットアップします。
 
 ````
-# Powder gemをまだインストールしていない場合
-gem install powder
-
-powder link
-powder open
+puma-dev link -n rubyist-connect
 ````
+
 ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
 
-#### トラブルシューティング
-
-
-```
-# 12/28 Ruby 2.2.0 update 後、gem install powder したら以下のエラーだった。
-$ gem install powder
-ERROR:  While executing gem ... (Gem::RemoteFetcher::FetchError)
-    Errno::ETIMEDOUT: Operation timed out - connect(2) for "au-m.rubygems.org" port 443 (https://api.rubygems.org/gems/powder-0.3.0.gem)
-$
-
-# 一時的に、インストールソースを変更して対処
-$ gem source --remove https://rubygems.org/
-https://rubygems.org/ removed from sources
-$ gem source --add https://tokyo-m.rubygems.org/
- 
-https://tokyo-m.rubygems.org/ added to sources 
-$ gem install powder
-Fetching: powder-0.3.0.gem (100%)
-Successfully installed powder-0.3.0
-Parsing documentation for powder-0.3.0
-Installing ri documentation for powder-0.3.0
-Done installing documentation for powder after 0 seconds
-1 gem installed
-$ 
-```
-
-#### PowderのTips
-
-PowderはPow用のショートカットコマンドを提供してくれるgemです。
-開発中は以下のようなコマンドをよく使うと思います。
+#### Puma-devのTips
 
 ````
-# Powの再起動
-powder -r
-
-# development.logの確認（終了はCtrl-C）
-powder applog
+# サーバーの再起動
+touch ./tmp/restart
 ````
 
 新しいGemをインストールしたり、config以下のファイルを変更したりした場合は、Powを再起動しないと変更が反映されない場合があります。
