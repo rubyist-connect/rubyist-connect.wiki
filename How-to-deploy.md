@@ -20,22 +20,16 @@ https://toolbelt.heroku.com/
 以下のコマンドでGit remoteを登録します。
 
 ````
-$ bin/rake all heroku:remotes
+$ heroku git:remote --remote heroku-staging -a rubyist-connect-staging
+$ heroku git:remote --remote heroku-production -a rubyist-connect
 
-# 確認（productionとstagingが追加されていればOK）
-$ git remote         
+# 確認（heroku-productionとheroku-stagingが追加されていればOK）
+$ git remote   
+heroku-production
+heroku-staging      
 origin
-production
-staging
 upstream
 ````
-
-remoteを登録しておくと、Heroku関連のコマンドを実施する場合にインスタンス名ではなく、productionやstagingという名前で参照できます。
-
-#### 備考
-
-このコマンドはheroku_san gemが提供しているコマンドです。  
-productionとstagingが追加されたのは、config/heroku.ymlでそのような設定を記述しているためです。
 
 ### Collaborator権限の取得
 
@@ -74,11 +68,20 @@ bin/rspec
 
 ````
 # stagingにデプロイする場合
-bin/rake staging deploy
+git push heroku-staging master
+
+# stagingにmaster以外のブランチをデプロイする場合
+git push heroku-staging some-feature:master
 
 # productionにデプロイする場合
-bin/rake production deploy
+git push heroku-production master
 ````
+
+#### db:migrateについて
+
+デプロイと同時にマイグレーションは実行されるようになっています。
+
+参考：[Herokuでデプロイと同時にrake db:migrateを実行する \- Qiita](https://qiita.com/m_nakamura145/items/2eafb2dc9f8a459670b6)
 
 #### 【重要】デプロイ時の注意点
 
@@ -94,69 +97,53 @@ bin/rake production deploy
 
 デプロイが完了したら動作確認してください。
 
-http://rubyist-connect-staging.herokuapp.com/
+https://rubyist-connect-staging.herokuapp.com/
 
-http://rubyist.co/nnect
+https://rubyist.co/nnect
 
 ## Heroku Tips集
 
-`staging`になっている部分は必要に応じて`production`に置き換えてください。
-
-また、以下のコマンドはheroku_sanとHeroku Toolbeltの両方で用意されているものも多いので、必ずしもこのコマンドしか使えない、というわけではありません。
+`rubyist-connect-staging`になっている部分は必要に応じて`rubyist-connect`に置き換えてください。
 
 ### Rails consoleを開く
 
 データの更新を行わない場合
 
 ````
-heroku run rails c --sandbox -r staging
+heroku run rails c --sandbox -a rubyist-connect-staging
 ````
 
 データの更新を行う場合
 
 ````
-heroku run rails c -r staging
-````
-
-### config/heroku.ymlに設定されている環境変数を反映する
-
-````
-bin/rake staging heroku:config
+heroku run rails c -a rubyist-connect-staging
 ````
 
 Secret baseやAPI token等、クレデンシャルな情報はheroku.ymlに保存せず、個別に登録してください。
 
 ````
-heroku config:set SECRET_KEY_BASE=xxxx -r staging
+heroku config:set SECRET_KEY_BASE=xxxx -a rubyist-connect-staging
 ````
 
 ### Heroku上の環境変数を確認する
 
 ````
-heroku config -r staging
+heroku config -a rubyist-connect-staging
 ````
 
 ### rakeコマンドを実行する
 
 ````
-heroku run rake (コマンド名) -r staging
+heroku run rake (コマンド名) -a rubyist-connect-staging
 
 # 例
-heroku run rake routes -r staging
+heroku run rake routes -a rubyist-connect-staging
 ````
 
 ### インスタンスを再起動する
 
 ````
-heroku restart -r staging
-````
-
-### 強制的にデプロイする
-
-何らかの事情でHerokuとローカルの整合性があわなくなった場合は、forceオプションを付けることで強制的にデプロイすることができます。
-
-````
-bin/rake staging deploy:force
+heroku restart -a rubyist-connect-staging
 ````
 
 ### 一時的にシステムを停止する
@@ -164,13 +151,13 @@ bin/rake staging deploy:force
 データのメンテナンス等が必要な場合は以下のコマンドでシステムを停止することができます。
 
 ````
-heroku maintenance:on -r staging
+heroku maintenance:on -a rubyist-connect-staging
 ````
 
 再開させる場合は off してください。
 
 ````
-heroku maintenance:off -r staging
+heroku maintenance:off -a rubyist-connect-staging
 ````
 
 ### データベースのバックアップを手動実行する
@@ -178,11 +165,11 @@ heroku maintenance:off -r staging
 PG Backups add-onを使うと定期的にバックアップを実行してくれますが、手動実行したい場合は以下のコマンドを実行します。
 
 ````
-heroku pgbackups:capture --expire -r staging
+heroku pg:backups:capture -a rubyist-connect-staging
 ````
 
 現在保存されているバックアップの一覧は以下のコマンドで確認できます。
 
 ````
-heroku pgbackups -r staging
+heroku pg:backups -a rubyist-connect-staging
 ````
