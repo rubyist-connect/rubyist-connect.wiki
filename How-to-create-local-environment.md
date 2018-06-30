@@ -45,11 +45,9 @@ $ rbenv install 2.2.0
 
 [rbenv install -l で最新バージョンが出ない時の対処](http://qiita.com/yahsan2/items/afbabacfd414d13a1504)
 
-### Phantom.js のインストール
-Poltergeist を利用するために必要です。
-```
-$ brew install phantomjs
-```
+### Chrome のインストール
+
+JavaScriptを使うUIのテストにはChrome（Chrome Headless）を使うので、Chromeをインストールしてください。
 
 ### PostgreSQLのインストール
 
@@ -166,7 +164,7 @@ cp config/settings.local.yml.sample config/settings.local.yml
 
 次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
 
-#### Puma-dev ( http://rubyist-connect.dev )を使う場合（推奨）
+#### Puma-dev ( https://rubyist-connect.dev )を使う場合（推奨）
 
 ````yaml
 github:
@@ -191,7 +189,19 @@ Puma-devを使って画面を開く場合は以下の手順でセットアップ
 puma-dev link -n rubyist-connect
 ````
 
-ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
+ブラウザが起動し、 https://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
+
+#### 証明書の問題でhttps接続できない場合
+
+puma-dev CAをインストールします。puma-dev CAは下記のパスにあります。
+
+```
+~/Library/Application\ Support/io.puma.dev/cert.pem
+```
+
+それでもエラーが出る場合は、以下のissueを参考にしてKeychainの設定を変更し、ブラウザを再起動してください。
+
+https://github.com/puma/puma-dev/issues/84#issuecomment-350131121
 
 #### Puma-devのTips
 
