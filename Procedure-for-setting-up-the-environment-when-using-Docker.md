@@ -105,6 +105,11 @@ GitHub Loginボタンをクリックし、ログインできることを確認�
 docker-compose run web bundle exec rspec
 ````
 
+## 参考: docker-composeコマンドの使い方
+
+- [初心者向けdocker\-composeコマンド逆引き \- Qiita](https://qiita.com/okyk/items/a374ddb3f853d1688820)
+- [docker\-compose コマンドまとめ \- Qiita](https://qiita.com/wasanx25/items/d47caf37b79e855af95f)
+
 ## まとめ
 
 以上で環境構築は完了です。
