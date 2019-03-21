@@ -60,7 +60,7 @@ cd rubyist-connect
 ### Docker コンテナを起動する
 
 ```
-docker-compose up -d
+docker-compose up -d --build
 ```
 
 ### Docker コンテナ内の PostgreSQL をセットアップする
