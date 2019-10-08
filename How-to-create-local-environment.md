@@ -189,7 +189,7 @@ Puma-devを使って画面を開く場合は以下の手順でセットアップ
 puma-dev link -n rubyist-connect
 ````
 
-ブラウザが起動し、 https://rubyist-connect.test というURLでエラーなく画面が表示されればOKです。
+ブラウザが起動し、 https://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
 
 #### 証明書の問題でhttps接続できない場合
 
