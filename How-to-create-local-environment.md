@@ -164,7 +164,7 @@ cp config/settings.local.yml.sample config/settings.local.yml
 
 次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
 
-#### Puma-dev ( https://rubyist-connect.dev )を使う場合（推奨）
+#### Puma-dev ( https://rubyist-connect.test )を使う場合（推奨）
 
 ````yaml
 github:
@@ -189,7 +189,7 @@ Puma-devを使って画面を開く場合は以下の手順でセットアップ
 puma-dev link -n rubyist-connect
 ````
 
-ブラウザが起動し、 https://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
+ブラウザが起動し、 https://rubyist-connect.test というURLでエラーなく画面が表示されればOKです。
 
 #### 証明書の問題でhttps接続できない場合
 
