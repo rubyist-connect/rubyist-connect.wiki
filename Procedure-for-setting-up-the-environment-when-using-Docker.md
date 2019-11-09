@@ -69,6 +69,24 @@ docker-compose up -d --build
 docker-compose run web bin/rails db:setup
 ```
 
+### settings.local.ymlを用意する
+
+以下のコマンドを使ってsettings.local.ymlをコピーします。
+
+````
+cp config/settings.local.yml.sample config/settings.local.yml
+````
+
+次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
+
+#### Puma-dev ( https://rubyist-connect.test )を使う場合（推奨）
+
+````yaml
+github:
+  client_id: '34ce07179a5538130a52'
+  secret: '028fafc572b1d3d790acb4d20171d5a3eb200af8'
+````
+
 ### Puma-devのリンクを作成する
 
 `bin/rails s`ではなく、Puma-devを使って画面を開けるようにしておくと便利です。
